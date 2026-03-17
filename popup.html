@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Injector</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          width: { popup: '350px' },
+          boxShadow: {
+            'card': '0 1px 3px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04)',
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      body { @apply bg-slate-900 text-white; width: 350px; }
+    }
+    @layer utilities {
+      .input-base {
+        @apply w-full bg-slate-800 text-white text-sm rounded-lg px-3 py-2.5
+               border border-slate-700 placeholder-slate-500
+               outline-none transition-all duration-150
+               focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20;
+      }
+    }
+  </style>
+</head>
+<body class="p-4 select-none">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-5">
+    <div>
+      <h1 class="text-sm font-semibold tracking-widest text-slate-200 uppercase">Prompt Injector</h1>
+      <p class="text-[11px] text-slate-500 mt-0.5">Snippet Manager</p>
+    </div>
+    <!-- Accent dot -->
+    <span class="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_6px_2px_rgba(59,130,246,0.5)]"></span>
+  </div>
+
+  <!-- Add Snippet Form -->
+  <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-4 mb-4 space-y-3">
+    <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">New Snippet</p>
+
+    <input
+      id="snippet-name"
+      type="text"
+      class="input-base"
+      placeholder="Snippet name"
+      maxlength="60"
+    />
+
+    <textarea
+      id="snippet-text"
+      class="input-base resize-none h-24"
+      placeholder="Prompt text..."
+    ></textarea>
+
+    <button
+      id="save-btn"
+      class="w-full py-2.5 rounded-lg text-sm font-semibold text-white
+             bg-gradient-to-r from-blue-600 to-blue-500
+             hover:from-blue-500 hover:to-blue-400
+             active:scale-[0.98] transition-all duration-150 shadow-md"
+    >
+      Save Snippet
+    </button>
+  </div>
+
+  <!-- Status message -->
+  <div id="status" class="text-center text-xs min-h-[18px] mb-3 transition-all duration-150"></div>
+
+  <!-- Divider -->
+  <div class="flex items-center gap-2 mb-3">
+    <div class="flex-1 h-px bg-slate-700/60"></div>
+    <span class="text-[10px] uppercase tracking-widest text-slate-600">Saved Snippets</span>
+    <div class="flex-1 h-px bg-slate-700/60"></div>
+  </div>
+
+  <!-- Snippet List -->
+  <div
+    id="snippet-list"
+    class="flex flex-col gap-2.5 max-h-[260px] overflow-y-auto pr-0.5
+           [&::-webkit-scrollbar]:w-1
+           [&::-webkit-scrollbar-track]:bg-transparent
+           [&::-webkit-scrollbar-thumb]:bg-slate-700
+           [&::-webkit-scrollbar-thumb]:rounded-full"
+  ></div>
+
+  <!-- Snippet card template (cloned by popup.js) -->
+  <template id="snippet-card-tpl">
+    <div class="bg-slate-800 border border-slate-700/80 rounded-xl p-3 flex items-start gap-3 shadow-card
+                hover:border-slate-600 transition-colors duration-150">
+      <div class="flex-1 min-w-0">
+        <p class="snippet-name text-sm font-semibold text-slate-100 truncate"></p>
+        <p class="snippet-preview text-[11px] text-slate-500 truncate mt-0.5"></p>
+      </div>
+      <div class="flex flex-col gap-1.5 shrink-0">
+        <button class="btn-inject px-3 py-1.5 rounded-md text-[11px] font-bold text-white
+                       bg-emerald-700 hover:bg-emerald-500
+                       active:scale-95 transition-all duration-150">
+          Inject
+        </button>
+        <button class="btn-delete px-3 py-1.5 rounded-md text-[11px] font-bold
+                       text-red-400 bg-red-950/60 hover:bg-red-900/80
+                       active:scale-95 transition-all duration-150">
+          Delete
+        </button>
+      </div>
+    </div>
+  </template>
+
+  <script src="popup.js"></script>
+</body>
+</html>
