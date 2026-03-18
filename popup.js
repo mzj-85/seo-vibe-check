@@ -40,16 +40,23 @@ function renderList(snippets) {
     return;
   }
 
-  snippets.forEach((snippet, index) => {
+  // Newest first — reverse a copy so storage order is unchanged
+  const ordered = snippets.slice().reverse();
+
+  ordered.forEach((snippet, displayIndex) => {
+    // Real index in the original array (needed for deletion)
+    const storageIndex = snippets.length - 1 - displayIndex;
+
     const card = cardTpl.content.cloneNode(true).firstElementChild;
 
-    card.querySelector(".snippet-name").textContent = snippet.name;
+    card.querySelector(".snippet-name").textContent    = snippet.name;
+    card.querySelector(".snippet-name").title          = snippet.name;
     card.querySelector(".snippet-preview").textContent = snippet.text;
-    card.querySelector(".snippet-name").title = snippet.name;
-    card.querySelector(".snippet-preview").title = snippet.text;
+    card.querySelector(".snippet-preview").title       = snippet.text;
+    card.querySelector(".prompt-index").textContent    = `#${snippets.length - displayIndex}`;
 
     card.querySelector(".btn-inject").addEventListener("click", () => injectSnippet(snippet.text));
-    card.querySelector(".btn-delete").addEventListener("click", () => deleteSnippet(index));
+    card.querySelector(".btn-delete").addEventListener("click", () => deleteSnippet(storageIndex));
 
     listEl.appendChild(card);
   });

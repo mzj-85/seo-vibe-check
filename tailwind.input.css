@@ -22,6 +22,18 @@
     @apply opacity-60 cursor-not-allowed active:scale-100;
   }
 
+  /* ── Saved prompt card ──────────────────────────────────────────────────── */
+  .prompt-card {
+    @apply bg-slate-800 border border-slate-700/80 rounded-xl p-3.5
+           border-l-2 border-l-blue-500/50
+           hover:border-slate-600 hover:border-l-blue-400
+           transition-colors duration-150;
+  }
+
+  .prompt-index {
+    @apply text-[10px] font-mono text-slate-600 mt-0.5;
+  }
+
   /* ── Scan results panel ─────────────────────────────────────────────────── */
   .scan-results-panel {
     @apply bg-slate-800/80 border border-violet-500/20 rounded-xl p-4 mb-4;

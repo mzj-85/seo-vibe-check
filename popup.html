@@ -168,26 +168,34 @@
            [&::-webkit-scrollbar-thumb]:rounded-full"
   ></div>
 
-  <!-- Snippet card template (cloned by popup.js) -->
+  <!-- Saved prompt card template (cloned by popup.js) -->
   <template id="snippet-card-tpl">
-    <div class="bg-slate-800 border border-slate-700/80 rounded-xl p-3 flex items-start gap-3 shadow-card
-                hover:border-slate-600 transition-colors duration-150">
-      <div class="flex-1 min-w-0">
-        <p class="snippet-name text-sm font-semibold text-slate-100 truncate"></p>
-        <p class="snippet-preview text-[11px] text-slate-500 truncate mt-0.5"></p>
+    <div class="prompt-card">
+
+      <!-- Title row -->
+      <div class="flex items-start justify-between gap-2">
+        <p class="snippet-name text-[13px] font-semibold text-slate-100 leading-snug"></p>
+        <!-- Subtle index badge injected by JS -->
+        <span class="prompt-index shrink-0"></span>
       </div>
-      <div class="flex flex-col gap-1.5 shrink-0">
-        <button class="btn-inject px-3 py-1.5 rounded-md text-[11px] font-bold text-white
-                       bg-emerald-700 hover:bg-emerald-500
-                       active:scale-95 transition-all duration-150">
+
+      <!-- Preview (up to 2 lines) -->
+      <p class="snippet-preview text-[11px] text-slate-500 leading-relaxed line-clamp-2 mt-1"></p>
+
+      <!-- Action row -->
+      <div class="flex gap-2 mt-3">
+        <button class="btn-inject flex-1 py-1.5 rounded-lg text-[11px] font-bold text-white
+                       bg-emerald-700 hover:bg-emerald-600
+                       active:scale-[0.98] transition-all duration-150">
           Inject Prompt
         </button>
-        <button class="btn-delete px-3 py-1.5 rounded-md text-[11px] font-bold
+        <button class="btn-delete px-3 py-1.5 rounded-lg text-[11px] font-bold
                        text-red-400 bg-red-950/60 hover:bg-red-900/80
-                       active:scale-95 transition-all duration-150">
+                       active:scale-[0.98] transition-all duration-150">
           Delete
         </button>
       </div>
+
     </div>
   </template>
 
