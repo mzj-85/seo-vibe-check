@@ -3,6 +3,9 @@ const textEl    = document.getElementById("snippet-text");
 const saveBtn   = document.getElementById("save-btn");
 const listEl    = document.getElementById("snippet-list");
 const statusEl  = document.getElementById("status");
+const scanBtn   = document.getElementById("scan-btn");
+const scanLabel = document.getElementById("scan-label");
+const scanSpinner = document.getElementById("scan-spinner");
 
 // ── Storage helpers ──────────────────────────────────────────────────────────
 
@@ -42,7 +45,93 @@ function renderList(snippets) {
   });
 }
 
-// ── Actions ──────────────────────────────────────────────────────────────────
+// ── AI SEO Scan ───────────────────────────────────────────────────────────────
+
+scanBtn.addEventListener("click", async () => {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab?.id) { setStatus("Could not find the active tab.", "error"); return; }
+
+  if (!tab.url || tab.url.startsWith("chrome://") || tab.url.startsWith("chrome-extension://")) {
+    setStatus("Can't scan this page. Try an ordinary website.", "error");
+    return;
+  }
+
+  // Show spinner
+  scanBtn.disabled = true;
+  scanLabel.classList.add("hidden");
+  scanSpinner.classList.remove("hidden");
+
+  try {
+    const [result] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: extractSeoData,
+    });
+
+    const data = result?.result;
+    if (!data) throw new Error("No data returned.");
+
+    // Format extracted data into the textarea
+    const h1Block  = data.h1s.length
+      ? data.h1s.map((h, i) => `  H1 ${i + 1}: ${h}`).join("\n")
+      : "  (none found)";
+
+    const schemaBlock = data.schemas.length
+      ? data.schemas.map(s => "  " + JSON.stringify(s, null, 2).replace(/\n/g, "\n  ")).join("\n\n")
+      : "  (none found)";
+
+    const ANALYSIS_INSTRUCTION =
+      "Act as an SEO Auditor. Analyze this page data for AI Search visibility. Suggest 3 improvements.";
+
+    textEl.value =
+`${ANALYSIS_INSTRUCTION}
+
+--- PAGE DATA ---
+Title:            ${data.title}
+Meta Description: ${data.metaDesc}
+
+H1 Tags:
+${h1Block}
+
+JSON-LD Schema:
+${schemaBlock}
+--- END PAGE DATA ---`;
+
+    nameEl.value = `SEO Scan – ${data.title.slice(0, 40)}`;
+    setStatus("Page scanned! Review then save or inject.", "success");
+
+  } catch {
+    setStatus("Could not read this page.", "error");
+  } finally {
+    // Restore button
+    scanBtn.disabled = false;
+    scanSpinner.classList.add("hidden");
+    scanLabel.classList.remove("hidden");
+  }
+});
+
+// Must be a named top-level function so executeScript can serialise it.
+function extractSeoData() {
+  const title = document.title || "(none)";
+
+  const metaDesc =
+    document.querySelector('meta[name="description"]')?.content ||
+    document.querySelector('meta[property="og:description"]')?.content ||
+    "(none)";
+
+  const h1s = Array.from(document.querySelectorAll("h1"))
+    .map(el => el.innerText.trim())
+    .filter(Boolean);
+
+  const schemas = Array.from(
+    document.querySelectorAll('script[type="application/ld+json"]')
+  ).map(el => {
+    try { return JSON.parse(el.textContent); } catch { return null; }
+  }).filter(Boolean);
+
+  return { title, metaDesc, h1s, schemas };
+}
+
+// ── Actions ───────────────────────────────────────────────────────────────────
 
 saveBtn.addEventListener("click", () => {
   const name = nameEl.value.trim();

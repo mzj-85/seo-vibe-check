@@ -1,3 +1,25 @@
+// ── SEO data extractor (called via chrome.scripting.executeScript) ────────────
+
+function extractSeoData() {
+  const title = document.title || "(none)";
+
+  const metaDesc = document.querySelector('meta[name="description"]')?.content
+    || document.querySelector('meta[property="og:description"]')?.content
+    || "(none)";
+
+  const h1s = Array.from(document.querySelectorAll("h1"))
+    .map(el => el.innerText.trim())
+    .filter(Boolean);
+
+  const schemas = Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
+    .map(el => { try { return JSON.parse(el.textContent); } catch { return null; } })
+    .filter(Boolean);
+
+  return { title, metaDesc, h1s, schemas };
+}
+
+// ── Prompt injector ───────────────────────────────────────────────────────────
+
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message.type !== "INJECT_PROMPT") return;
 
