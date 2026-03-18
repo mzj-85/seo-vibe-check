@@ -1,11 +1,21 @@
-const nameEl    = document.getElementById("snippet-name");
-const textEl    = document.getElementById("snippet-text");
-const saveBtn   = document.getElementById("save-btn");
-const listEl    = document.getElementById("snippet-list");
-const statusEl  = document.getElementById("status");
-const scanBtn   = document.getElementById("scan-btn");
-const scanLabel = document.getElementById("scan-label");
+const nameEl      = document.getElementById("snippet-name");
+const textEl      = document.getElementById("snippet-text");
+const saveBtn     = document.getElementById("save-btn");
+const listEl      = document.getElementById("snippet-list");
+const statusEl    = document.getElementById("status");
+const scanBtn     = document.getElementById("scan-btn");
+const scanLabel   = document.getElementById("scan-label");
 const scanSpinner = document.getElementById("scan-spinner");
+
+// Results panel elements
+const scanResults    = document.getElementById("scan-results");
+const scanClose      = document.getElementById("scan-close");
+const scanInjectBtn  = document.getElementById("scan-inject-btn");
+const scanSaveBtn    = document.getElementById("scan-save-btn");
+const resTitle       = document.getElementById("res-title");
+const resMeta        = document.getElementById("res-meta");
+const resH1s         = document.getElementById("res-h1s");
+const resSchema      = document.getElementById("res-schema");
 
 // ── Storage helpers ──────────────────────────────────────────────────────────
 
@@ -70,8 +80,54 @@ scanBtn.addEventListener("click", async () => {
     const data = result?.result;
     if (!data) throw new Error("No data returned.");
 
-    // Format extracted data into the textarea
-    const h1Block  = data.h1s.length
+    // ── Populate the results panel ──────────────────────────────────────────
+
+    // Title
+    resTitle.textContent = data.title;
+    resTitle.className   = "scan-value" + (data.title === "(none)" ? " muted" : "");
+
+    // Meta description
+    resMeta.textContent = data.metaDesc;
+    resMeta.className   = "scan-value" + (data.metaDesc === "(none)" ? " muted" : "");
+
+    // H1 tags — render each as a small chip
+    resH1s.innerHTML = "";
+    if (data.h1s.length === 0) {
+      resH1s.textContent = "None found";
+      resH1s.className   = "scan-value muted";
+    } else {
+      resH1s.className = "scan-value";
+      data.h1s.forEach(h => {
+        const chip = document.createElement("span");
+        chip.className   = "scan-tag";
+        chip.textContent = h;
+        resH1s.appendChild(chip);
+      });
+    }
+
+    // Schema — show type names as chips, or count
+    resSchema.innerHTML = "";
+    if (data.schemas.length === 0) {
+      resSchema.textContent = "None found";
+      resSchema.className   = "scan-value muted";
+    } else {
+      resSchema.className = "scan-value";
+      data.schemas.forEach(s => {
+        const chip = document.createElement("span");
+        chip.className   = "scan-tag";
+        chip.textContent = s["@type"] ?? "Schema";
+        resSchema.appendChild(chip);
+      });
+    }
+
+    // Show the panel
+    scanResults.classList.remove("hidden");
+
+    // ── Build the full formatted prompt (used by both action buttons) ───────
+    const ANALYSIS_INSTRUCTION =
+      "Act as an SEO Auditor. Analyze this page data for AI Search visibility. Suggest 3 improvements.";
+
+    const h1Block = data.h1s.length
       ? data.h1s.map((h, i) => `  H1 ${i + 1}: ${h}`).join("\n")
       : "  (none found)";
 
@@ -79,10 +135,7 @@ scanBtn.addEventListener("click", async () => {
       ? data.schemas.map(s => "  " + JSON.stringify(s, null, 2).replace(/\n/g, "\n  ")).join("\n\n")
       : "  (none found)";
 
-    const ANALYSIS_INSTRUCTION =
-      "Act as an SEO Auditor. Analyze this page data for AI Search visibility. Suggest 3 improvements.";
-
-    textEl.value =
+    const fullPrompt =
 `${ANALYSIS_INSTRUCTION}
 
 --- PAGE DATA ---
@@ -96,18 +149,29 @@ JSON-LD Schema:
 ${schemaBlock}
 --- END PAGE DATA ---`;
 
-    nameEl.value = `SEO Scan – ${data.title.slice(0, 40)}`;
-    setStatus("Page scanned! Review then save or inject.", "success");
+    const suggestedTitle = `SEO Scan – ${data.title.slice(0, 40)}`;
+
+    // ── Action buttons ───────────────────────────────────────────────────────
+    scanInjectBtn.onclick = () => injectSnippet(fullPrompt);
+
+    scanSaveBtn.onclick = () => {
+      nameEl.value = suggestedTitle;
+      textEl.value = fullPrompt;
+      scanResults.classList.add("hidden");
+      setStatus("Scan copied to form. Hit Save Prompt to keep it.", "success");
+      nameEl.scrollIntoView({ behavior: "smooth" });
+    };
 
   } catch {
     setStatus("Could not read this page.", "error");
   } finally {
-    // Restore button
     scanBtn.disabled = false;
     scanSpinner.classList.add("hidden");
     scanLabel.classList.remove("hidden");
   }
 });
+
+scanClose.addEventListener("click", () => scanResults.classList.add("hidden"));
 
 // Must be a named top-level function so executeScript can serialise it.
 function extractSeoData() {

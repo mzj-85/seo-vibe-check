@@ -41,6 +41,67 @@
     </span>
   </button>
 
+  <!-- Scan Results Panel (hidden until a scan runs) -->
+  <div id="scan-results" class="hidden scan-results-panel">
+
+    <!-- Panel header -->
+    <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center gap-1.5">
+        <svg class="w-3 h-3 text-violet-400" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm.75 4a.75.75 0 0 0-1.5 0v3.25H4a.75.75 0 0 0 0 1.5h3.25V13a.75.75 0 0 0 1.5 0V9.75H12a.75.75 0 0 0 0-1.5H8.75V5Z"/>
+        </svg>
+        <span class="text-[11px] font-semibold uppercase tracking-widest text-violet-400">Scan Results</span>
+      </div>
+      <button id="scan-close" class="text-slate-600 hover:text-slate-300 transition-colors" aria-label="Dismiss results">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Data rows -->
+    <dl class="space-y-2.5">
+
+      <div class="scan-row">
+        <dt class="scan-label">Title</dt>
+        <dd id="res-title" class="scan-value"></dd>
+      </div>
+
+      <div class="scan-row">
+        <dt class="scan-label">Meta Desc</dt>
+        <dd id="res-meta" class="scan-value"></dd>
+      </div>
+
+      <div class="scan-row">
+        <dt class="scan-label">H1 Tags</dt>
+        <dd id="res-h1s" class="scan-value"></dd>
+      </div>
+
+      <div class="scan-row">
+        <dt class="scan-label">Schema</dt>
+        <dd id="res-schema" class="scan-value"></dd>
+      </div>
+
+    </dl>
+
+    <!-- Action buttons -->
+    <div class="flex gap-2 mt-4">
+      <button id="scan-inject-btn"
+        class="flex-1 py-2 rounded-lg text-xs font-bold text-white
+               bg-emerald-700 hover:bg-emerald-600
+               active:scale-[0.98] transition-all duration-150">
+        Inject into AI Chat
+      </button>
+      <button id="scan-save-btn"
+        class="flex-1 py-2 rounded-lg text-xs font-bold
+               text-slate-300 bg-slate-700 hover:bg-slate-600
+               active:scale-[0.98] transition-all duration-150">
+        Save as Prompt
+      </button>
+    </div>
+
+  </div>
+
   <!-- Add Snippet Form -->
   <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-4 mb-4 space-y-3">
     <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">New Saved Prompt</p>
