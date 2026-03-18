@@ -12,7 +12,7 @@
   <div class="flex items-center justify-between mb-5">
     <div>
       <h1 class="text-sm font-semibold tracking-widest text-slate-200 uppercase">Prompt Injector</h1>
-      <p class="text-[11px] text-slate-500 mt-0.5">Snippet Manager</p>
+      <p class="text-[11px] text-slate-500 mt-0.5">Saved Prompt Manager</p>
     </div>
     <!-- Accent dot -->
     <span class="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_6px_2px_rgba(59,130,246,0.5)]"></span>
@@ -20,20 +20,20 @@
 
   <!-- Add Snippet Form -->
   <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-4 mb-4 space-y-3">
-    <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">New Snippet</p>
+    <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">New Saved Prompt</p>
 
     <input
       id="snippet-name"
       type="text"
       class="input-base"
-      placeholder="Snippet name"
+      placeholder="e.g., Expert Copywriter"
       maxlength="60"
     />
 
     <textarea
       id="snippet-text"
       class="input-base resize-none h-24"
-      placeholder="Prompt text..."
+      placeholder="e.g., Act as a senior copywriter. Write a 300-word email about..."
     ></textarea>
 
     <button
@@ -43,7 +43,7 @@
              hover:from-blue-500 hover:to-blue-400
              active:scale-[0.98] transition-all duration-150 shadow-md"
     >
-      Save Snippet
+      Save Prompt
     </button>
   </div>
 
@@ -53,7 +53,7 @@
   <!-- Divider -->
   <div class="flex items-center gap-2 mb-3">
     <div class="flex-1 h-px bg-slate-700/60"></div>
-    <span class="text-[10px] uppercase tracking-widest text-slate-600">Saved Snippets</span>
+    <span class="text-[10px] uppercase tracking-widest text-slate-600">Saved Prompts</span>
     <div class="flex-1 h-px bg-slate-700/60"></div>
   </div>
 
@@ -79,7 +79,7 @@
         <button class="btn-inject px-3 py-1.5 rounded-md text-[11px] font-bold text-white
                        bg-emerald-700 hover:bg-emerald-500
                        active:scale-95 transition-all duration-150">
-          Inject
+          Inject Prompt
         </button>
         <button class="btn-delete px-3 py-1.5 rounded-md text-[11px] font-bold
                        text-red-400 bg-red-950/60 hover:bg-red-900/80

@@ -23,7 +23,7 @@ function renderList(snippets) {
 
   if (snippets.length === 0) {
     listEl.innerHTML =
-      '<p class="text-center text-xs text-slate-600 py-6">No snippets saved yet.</p>';
+      '<p class="text-center text-xs text-slate-600 py-6">No saved prompts yet.</p>';
     return;
   }
 
@@ -48,15 +48,15 @@ saveBtn.addEventListener("click", () => {
   const name = nameEl.value.trim();
   const text = textEl.value.trim();
 
-  if (!name) { setStatus("Please enter a snippet name.", "error"); return; }
-  if (!text) { setStatus("Please enter prompt text.",    "error"); return; }
+  if (!name) { setStatus("Please enter a prompt title.", "error"); return; }
+  if (!text) { setStatus("Please enter prompt text.",   "error"); return; }
 
   loadSnippets((snippets) => {
     snippets.push({ name, text, id: Date.now() });
     saveSnippets(snippets, () => {
       nameEl.value = "";
       textEl.value = "";
-      setStatus("Snippet saved!", "success");
+      setStatus("Prompt saved!", "success");
       renderList(snippets);
     });
   });
