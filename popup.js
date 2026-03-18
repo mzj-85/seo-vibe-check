@@ -89,7 +89,9 @@ async function injectSnippet(text) {
     if (result?.result?.success) {
       setStatus("Prompt injected!", "success");
     } else {
-      setStatus(result?.result?.error ?? "No input found on page.", "error");
+      // result.result is null when the page CSP blocked the script silently,
+      // or when inputs live inside shadow DOM / cross-origin iframes.
+      setStatus("Click a text field on the page first, then inject.", "error");
     }
   } catch (err) {
     setStatus("Can't inject on this page.", "error");
