@@ -73,16 +73,44 @@ async function injectSnippet(text) {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id) { setStatus("Could not find the active tab.", "error"); return; }
 
-  chrome.tabs.sendMessage(tab.id, { type: "INJECT_PROMPT", payload: text }, (response) => {
-    if (chrome.runtime.lastError) {
-      setStatus("Error: " + chrome.runtime.lastError.message, "error");
-      return;
-    }
+  // Chrome blocks extension injection on internal pages (chrome://, new tab, etc.)
+  if (!tab.url || tab.url.startsWith("chrome://") || tab.url.startsWith("chrome-extension://")) {
+    setStatus("Can't inject on this page. Try an ordinary website.", "error");
+    return;
+  }
+
+  try {
+    const response = await sendMessageWithFallback(tab, text);
     if (response?.success) {
       setStatus("Prompt injected!", "success");
     } else {
-      setStatus(response?.error ?? "Injection failed.", "error");
+      setStatus(response?.error ?? "No input found on page.", "error");
     }
+  } catch (err) {
+    setStatus("Injection failed. Try clicking the page first.", "error");
+  }
+}
+
+async function sendMessageWithFallback(tab, text) {
+  // Try sending to an already-running content script first
+  try {
+    return await sendMessage(tab.id, text);
+  } catch {
+    // Content script not yet injected — inject it now, then retry once
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] });
+    return await sendMessage(tab.id, text);
+  }
+}
+
+function sendMessage(tabId, text) {
+  return new Promise((resolve, reject) => {
+    chrome.tabs.sendMessage(tabId, { type: "INJECT_PROMPT", payload: text }, (response) => {
+      if (chrome.runtime.lastError) {
+        reject(new Error(chrome.runtime.lastError.message));
+      } else {
+        resolve(response);
+      }
+    });
   });
 }
 
