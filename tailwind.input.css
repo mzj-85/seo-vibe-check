@@ -8,16 +8,45 @@
   }
 }
 
-@layer utilities {
+@layer components {
+  /* ── Field wrapper ─────────────────────────────────────────────────────── */
+  .field-group {
+    @apply flex flex-col gap-1.5;
+  }
+
+  /* ── Ghost label above each input ──────────────────────────────────────── */
+  .field-label {
+    @apply text-[11px] font-semibold uppercase tracking-widest text-slate-500
+           select-none pl-0.5;
+  }
+
+  /* ── Input / textarea base ─────────────────────────────────────────────── */
   .input-base {
     @apply w-full bg-slate-800 text-white text-sm rounded-lg px-3 py-2.5
-           border border-slate-700 placeholder-slate-500
+           border border-slate-700
            outline-none transition-all duration-150;
   }
   .input-base:focus {
     @apply border-blue-500 ring-2 ring-blue-500/20;
   }
+
+  /* Ghost placeholder: italic, dimmer, distinct from real text */
   .input-base::placeholder {
-    @apply text-slate-500;
+    color: #475569;          /* slate-600 — a step darker than default */
+    font-style: italic;
+    font-size: 0.75rem;      /* slightly smaller than input text */
+    letter-spacing: 0.01em;
+  }
+
+  /* ── Tip row below textarea ─────────────────────────────────────────────── */
+  .tip-text {
+    @apply flex items-center gap-1.5 text-[11px] text-slate-500 pl-0.5 mt-0.5;
+  }
+  .tip-icon {
+    @apply w-3 h-3 shrink-0 text-blue-500/70;
+  }
+  .tip-code {
+    @apply not-italic font-mono text-[10px] tracking-tight
+           text-blue-400 bg-blue-500/10 rounded px-1 py-px;
   }
 }

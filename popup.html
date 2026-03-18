@@ -22,19 +22,36 @@
   <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-4 mb-4 space-y-3">
     <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">New Saved Prompt</p>
 
-    <input
-      id="snippet-name"
-      type="text"
-      class="input-base"
-      placeholder="e.g., Expert Copywriter"
-      maxlength="60"
-    />
+    <!-- Title field -->
+    <div class="field-group">
+      <label for="snippet-name" class="field-label">Title</label>
+      <input
+        id="snippet-name"
+        type="text"
+        class="input-base"
+        placeholder="e.g., Senior Python Engineer"
+        maxlength="60"
+      />
+    </div>
 
-    <textarea
-      id="snippet-text"
-      class="input-base resize-none h-24"
-      placeholder="e.g., Act as a senior copywriter. Write a 300-word email about..."
-    ></textarea>
+    <!-- Prompt field -->
+    <div class="field-group">
+      <label for="snippet-text" class="field-label">Prompt</label>
+      <textarea
+        id="snippet-text"
+        class="input-base resize-none h-24"
+        placeholder="e.g., Act as a senior dev. Review this code for: [Variables]"
+      ></textarea>
+      <!-- Tip -->
+      <p class="tip-text">
+        <svg class="tip-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M8 7v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="8" cy="5" r="0.75" fill="currentColor"/>
+        </svg>
+        Tip: Use <code class="tip-code">[brackets]</code> for things you want to fill in later.
+      </p>
+    </div>
 
     <button
       id="save-btn"
