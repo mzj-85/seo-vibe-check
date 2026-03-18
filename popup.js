@@ -104,6 +104,56 @@ function setStatus(message, type = "") {
 }
 
 
+// ── Starter prompts ───────────────────────────────────────────────────────────
+
+const STARTER_PROMPTS = [
+  {
+    id: 1,
+    name: "PRD Generator",
+    text: `You are a senior product manager at a top-tier tech company. Generate a concise, structured Product Requirements Document (PRD) for the following feature idea:
+
+Feature: [Feature Name]
+Target users: [User Persona]
+Core problem it solves: [Problem Statement]
+
+Include: Executive Summary, Goals & Success Metrics, User Stories, Functional Requirements, Out of Scope, and Open Questions.`,
+  },
+  {
+    id: 2,
+    name: "User Feedback Summarizer",
+    text: `You are a product analyst. I will give you a batch of raw user feedback. Your job is to:
+
+1. Identify the top 3–5 recurring themes or pain points.
+2. Note any quick wins (easy fixes with high user impact).
+3. Flag any critical bugs or blockers mentioned.
+4. Suggest one strategic insight a PM should act on.
+
+Keep the output skimmable with bullet points. Here is the feedback:
+
+[Paste user feedback here]`,
+  },
+  {
+    id: 3,
+    name: "Competitor Auditor",
+    text: `Act as a strategic product consultant. Conduct a competitive audit of [Competitor Name] versus our product [Our Product Name].
+
+Analyse the following dimensions:
+- Core value proposition & positioning
+- Key features and differentiators
+- Pricing model
+- Identified weaknesses or gaps
+- What their customers are saying (based on reviews)
+
+End with a "Where We Win" and "Where We're At Risk" summary table.`,
+  },
+];
+
 // ── Init ─────────────────────────────────────────────────────────────────────
 
-loadSnippets(renderList);
+loadSnippets((snippets) => {
+  if (snippets.length === 0) {
+    saveSnippets(STARTER_PROMPTS, () => renderList(STARTER_PROMPTS));
+  } else {
+    renderList(snippets);
+  }
+});
