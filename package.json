@@ -1,0 +1,18 @@
+{
+  "name": "ai-prompt-extension",
+  "version": "1.0.0",
+  "description": "A Chrome extension that acts as a saved snippet manager. Save your favourite prompts and inject them into any text field on the page — including AI chat interfaces like ChatGPT and Claude — with a single click.",
+  "main": "content.js",
+  "scripts": {
+    "build:css": "tailwindcss -i tailwind.input.css -o tailwind.css --minify",
+    "watch:css": "tailwindcss -i tailwind.input.css -o tailwind.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.1",
+    "tailwindcss": "^4.2.1"
+  }
+}

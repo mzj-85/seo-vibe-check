@@ -4,32 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prompt Injector</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          width: { popup: '350px' },
-          boxShadow: {
-            'card': '0 1px 3px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04)',
-          }
-        }
-      }
-    }
-  </script>
-  <style type="text/tailwindcss">
-    @layer base {
-      body { @apply bg-slate-900 text-white; width: 350px; }
-    }
-    @layer utilities {
-      .input-base {
-        @apply w-full bg-slate-800 text-white text-sm rounded-lg px-3 py-2.5
-               border border-slate-700 placeholder-slate-500
-               outline-none transition-all duration-150
-               focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="tailwind.css" />
 </head>
 <body class="p-4 select-none">
 
