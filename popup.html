@@ -199,6 +199,30 @@
     </div>
   </template>
 
+  <!-- Clear All Data -->
+  <div class="mt-4 pt-3 border-t border-slate-800">
+    <button id="clear-btn" class="clear-btn">
+      <svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 4h12M5 4V2.5A1.5 1.5 0 0 1 6.5 1h3A1.5 1.5 0 0 1 11 2.5V4M6 7v5M10 7v5M3 4l1 9.5A1 1 0 0 0 5 14.5h6a1 1 0 0 0 1-1L13 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span id="clear-label">Clear All Data</span>
+    </button>
+  </div>
+
+  <!-- Privacy Note -->
+  <div class="privacy-note">
+    <svg class="privacy-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M8 1L2 3.5V8c0 3.2 2.4 5.8 6 6.8C14 13.8 14 11 14 8V3.5L8 1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M5.5 8l1.8 1.8L10.5 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <p>
+      <strong class="text-slate-400">Privacy First:</strong>
+      Your prompts and page scans are stored locally in your browser.
+      We never see, store, or sell your data. Page content is only read
+      when you click <em>Scan</em> and is never sent anywhere by this extension.
+    </p>
+  </div>
+
   <script src="popup.js"></script>
 </body>
 </html>

@@ -331,6 +331,37 @@ function setStatus(message, type = "") {
 }
 
 
+// ── Clear All Data ────────────────────────────────────────────────────────────
+
+const clearBtn   = document.getElementById("clear-btn");
+const clearLabel = document.getElementById("clear-label");
+let   clearArmed = false;
+let   clearTimer = null;
+
+clearBtn.addEventListener("click", () => {
+  if (!clearArmed) {
+    // First click — arm it
+    clearArmed = true;
+    clearBtn.classList.add("armed");
+    clearLabel.textContent = "Tap again to confirm";
+    clearTimer = setTimeout(() => {
+      clearArmed = false;
+      clearBtn.classList.remove("armed");
+      clearLabel.textContent = "Clear All Data";
+    }, 3000);
+  } else {
+    // Second click — execute
+    clearTimeout(clearTimer);
+    chrome.storage.local.clear(() => {
+      clearArmed = false;
+      clearBtn.classList.remove("armed");
+      clearLabel.textContent = "Clear All Data";
+      renderList([]);
+      setStatus("All data cleared.", "success");
+    });
+  }
+});
+
 // ── Starter prompts ───────────────────────────────────────────────────────────
 
 const STARTER_PROMPTS = [
