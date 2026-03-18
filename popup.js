@@ -73,45 +73,82 @@ async function injectSnippet(text) {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id) { setStatus("Could not find the active tab.", "error"); return; }
 
-  // Chrome blocks extension injection on internal pages (chrome://, new tab, etc.)
+  // Chrome blocks injection on internal pages
   if (!tab.url || tab.url.startsWith("chrome://") || tab.url.startsWith("chrome-extension://")) {
     setStatus("Can't inject on this page. Try an ordinary website.", "error");
     return;
   }
 
   try {
-    const response = await sendMessageWithFallback(tab, text);
-    if (response?.success) {
+    const [result] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: injectTextIntoPage,
+      args: [text],
+    });
+
+    if (result?.result?.success) {
       setStatus("Prompt injected!", "success");
     } else {
-      setStatus(response?.error ?? "No input found on page.", "error");
+      setStatus(result?.result?.error ?? "No input found on page.", "error");
     }
   } catch (err) {
-    setStatus("Injection failed. Try clicking the page first.", "error");
+    setStatus("Can't inject on this page.", "error");
   }
 }
 
-async function sendMessageWithFallback(tab, text) {
-  // Try sending to an already-running content script first
-  try {
-    return await sendMessage(tab.id, text);
-  } catch {
-    // Content script not yet injected — inject it now, then retry once
-    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] });
-    return await sendMessage(tab.id, text);
-  }
-}
+// Runs inside the page context — must be fully self-contained (no closures).
+function injectTextIntoPage(text) {
+  function insertText(el, text) {
+    if (!el) return false;
 
-function sendMessage(tabId, text) {
-  return new Promise((resolve, reject) => {
-    chrome.tabs.sendMessage(tabId, { type: "INJECT_PROMPT", payload: text }, (response) => {
-      if (chrome.runtime.lastError) {
-        reject(new Error(chrome.runtime.lastError.message));
+    if (el.isContentEditable) {
+      el.focus();
+      document.execCommand("selectAll", false, null);
+      document.execCommand("insertText", false, text);
+      el.dispatchEvent(new InputEvent("input", { bubbles: true }));
+      return true;
+    }
+
+    if (el.tagName === "TEXTAREA" || el.tagName === "INPUT") {
+      el.focus();
+      const nativeSetter =
+        Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value")?.set ??
+        Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set;
+      if (nativeSetter) {
+        nativeSetter.call(el, text);
       } else {
-        resolve(response);
+        el.value = text;
       }
-    });
-  });
+      el.dispatchEvent(new InputEvent("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    }
+
+    return false;
+  }
+
+  function isVisible(el) {
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
+  }
+
+  // Prefer the currently focused element
+  if (insertText(document.activeElement, text)) return { success: true };
+
+  // Fall back to the first visible input/textarea/contenteditable
+  const candidates = document.querySelectorAll(
+    "textarea, input[type='text'], [contenteditable='true']"
+  );
+  for (const el of candidates) {
+    if (isVisible(el)) {
+      el.focus();
+      if (insertText(el, text)) return { success: true };
+    }
+  }
+
+  return { success: false, error: "No suitable input found on the page." };
 }
 
 // ── Utilities ────────────────────────────────────────────────────────────────
