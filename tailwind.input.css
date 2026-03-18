@@ -16,7 +16,7 @@
 
   /* ── Ghost label above each input ──────────────────────────────────────── */
   .field-label {
-    @apply text-[11px] font-semibold uppercase tracking-widest text-slate-500
+    @apply text-[11px] font-semibold uppercase tracking-widest text-slate-400
            select-none pl-0.5;
   }
 
@@ -40,7 +40,7 @@
 
   /* ── Tip row below textarea ─────────────────────────────────────────────── */
   .tip-text {
-    @apply flex items-center gap-1.5 text-[11px] text-slate-500 pl-0.5 mt-0.5;
+    @apply flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-400 pl-0.5 mt-0.5;
   }
   .tip-icon {
     @apply w-3 h-3 shrink-0 text-blue-500/70;
