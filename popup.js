@@ -109,42 +109,40 @@ function setStatus(message, type = "") {
 const STARTER_PROMPTS = [
   {
     id: 1,
-    name: "PRD Generator",
-    text: `You are a senior product manager at a top-tier tech company. Generate a concise, structured Product Requirements Document (PRD) for the following feature idea:
+    name: "AI Visibility & GEO Auditor",
+    text: `Act as a Generative Engine Optimization (GEO) specialist. I will provide a transcript of an AI's response about [My Industry/Topic]. Analyze it for:
 
-Feature: [Feature Name]
-Target users: [User Persona]
-Core problem it solves: [Problem Statement]
+Brand Citation Gap: Which competitors are mentioned and why?
 
-Include: Executive Summary, Goals & Success Metrics, User Stories, Functional Requirements, Out of Scope, and Open Questions.`,
+Fact Density: Are there specific statistics or unique data points the AI is 'hooked' on?
+
+Information Gain: Suggest three unique 'data-backed' sections I should add to my page to make it more likely to be cited as a source by LLMs.
+
+Semantic Clarity: Identify any 'fragmented' site structures that might be confusing AI crawlers.`,
   },
   {
     id: 2,
-    name: "User Feedback Summarizer",
-    text: `You are a product analyst. I will give you a batch of raw user feedback. Your job is to:
+    name: "GA4 Performance Root-Cause",
+    text: `Act as a Senior Web Analyst. I am going to paste a CSV/Table of my Google Analytics 4 data from the last 30 days.
 
-1. Identify the top 3–5 recurring themes or pain points.
-2. Note any quick wins (easy fixes with high user impact).
-3. Flag any critical bugs or blockers mentioned.
-4. Suggest one strategic insight a PM should act on.
+Identify the top 3 anomalies (e.g., traffic up but conversions down).
 
-Keep the output skimmable with bullet points. Here is the feedback:
+Propose a Root Cause Hypothesis for each (Check: Technical bug? Seasonality? Low-quality referral traffic?).
 
-[Paste user feedback here]`,
+Draft a 3-bullet Executive Summary I can send to the Head of Growth that focuses on 'Decisions' rather than 'Data'.`,
   },
   {
     id: 3,
-    name: "Competitor Auditor",
-    text: `Act as a strategic product consultant. Conduct a competitive audit of [Competitor Name] versus our product [Our Product Name].
+    name: "Semantic Topic Cluster Map",
+    text: `Act as a Content Architect. Based on the seed keyword [Keyword], design a 'Hub-and-Spoke' content plan.
 
-Analyse the following dimensions:
-- Core value proposition & positioning
-- Key features and differentiators
-- Pricing model
-- Identified weaknesses or gaps
-- What their customers are saying (based on reviews)
+Identify one Pillar (Hub) topic.
 
-End with a "Where We Win" and "Where We're At Risk" summary table.`,
+Suggest 8 Spoke articles categorized by user intent (Informational, Commercial, Transactional).
+
+For each spoke, provide one Internal Linking Strategy to pass 'link equity' back to the hub.
+
+Suggest 3 Long-tail FAQ Schema questions to capture Google's AI Overviews.`,
   },
 ];
 
